@@ -1,0 +1,44 @@
+{
+  "brand": "DocuSense AI",
+  "tagline": "Intelligent Document Classification, Prioritization & Routing",
+  "brief": "Official AI-assisted document workflow and Youth Development Information System (YDIS) for the Local Youth Development Office (LYDO) of Cabanglasan, Bukidnon and its 15 Sangguniang Kabataan (SK) barangays.",
+  "adjectives": [
+    "civic-trustworthy",
+    "intelligent",
+    "structured",
+    "decisive",
+    "crisp"
+  ],
+  "criteria": "Success: unmistakable at 16 px favicon and sidebar scale, crisp in one colour on official LGU/SK forms, distinct from generic AI sparkle clichés.",
+  "industry": "saas",
+  "nav": [
+    "Verification Queue",
+    "Parallel Routing",
+    "YDIS Registry"
+  ],
+  "brand_color": "#7C69EF",
+  "greyscale": false,
+  "designer": "DocuSense AI Capstone Identity",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Routed D (Selected Direction)",
+      "symbol": "docusense-symbol-color.svg",
+      "lockup": "docusense-lockup-horizontal.svg",
+      "symbol_on_tile": "docusense-symbol-tile.svg",
+      "tile_color": "#7C69EF",
+      "idea": "A bold geometric D with a negative-space forward routing chevron carved inside its counter.",
+      "rationale": [
+        "Instant initial recognition ('D' for DocuSense AI) down to 16 px favicon size",
+        "Encodes document intake and directional multi-office routing in one unified path",
+        "100/100 SVG audit score with single-colour and reversed stamp parity"
+      ]
+    }
+  ],
+  "recommendation": "Routed D — deployed across the DocuSense AI web portal, sidebar, auth pages, browser favicon, and official LGU/SK documentation.",
+  "next_steps": [
+    "Brand symbol integrated into Sidebar, AuthShell, and browser favicon",
+    "Production SVG, PNG, and web-icon variants exported to src/assets/brand/exports/",
+    "One-page usage guide saved to src/assets/brand/BRAND_GUIDELINES.md"
+  ]
+}

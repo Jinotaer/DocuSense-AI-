@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" role="img" aria-labelledby="title">
+  <title id="title">DocuSense AI — Stacked Lockup</title>
+  <g id="symbol" transform="translate(154, 20) scale(0.67)" fill="#7C69EF">
+    <path fill-rule="evenodd" d="
+      M 52 32
+      H 124
+      A 96 96 0 0 1 220 128
+      A 96 96 0 0 1 124 224
+      H 52
+      A 16 16 0 0 1 36 208
+      V 48
+      A 16 16 0 0 1 52 32
+      Z
+      M 86 76
+      H 122
+      L 174 128
+      L 122 180
+      H 86
+      V 148
+      H 118
+      L 138 128
+      L 118 108
+      H 86
+      Z
+    "/>
+  </g>
+  <g id="wordmark" text-anchor="middle">
+    <text x="240" y="262" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.6" fill="#1F1D36">
+      DocuSense <tspan fill="#7C69EF">AI</tspan>
+    </text>
+    <text x="240" y="298" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" letter-spacing="3.2" fill="#6E6B8A">
+      LYDO · CABANGLASAN, BUKIDNON
+    </text>
+  </g>
+</svg>

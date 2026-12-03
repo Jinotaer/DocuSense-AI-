@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">DocuSense AI — Concept B: Sense Lens</title>
+  <g id="symbol" fill="#111111">
+    <!-- Folded-corner document sheet with 45-degree diamond optical aperture -->
+    <path fill-rule="evenodd" d="
+      M 56 24
+      H 148
+      L 212 88
+      V 216
+      A 16 16 0 0 1 196 232
+      H 56
+      A 16 16 0 0 1 40 216
+      V 40
+      A 16 16 0 0 1 56 24
+      Z
+      M 126 92
+      L 170 136
+      L 126 180
+      L 82 136
+      Z
+    "/>
+    <!-- Separated dog-ear fold triangle (clean 16px diagonal gap) -->
+    <path d="M 168 24 H 204 A 8 8 0 0 1 212 32 V 68 Z"/>
+    <!-- Optical AI core pupil inside the diamond lens -->
+    <circle cx="126" cy="136" r="18"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">DocuSense AI — Concept C: Parallel Ledger</title>
+  <g id="symbol" fill="#111111">
+    <!-- Unified pill/rounded-bar parallel routing split: intake climbs 45° to top office track -->
+    <path d="
+      M 44 104
+      H 84
+      L 132 56
+      H 212
+      A 18 18 0 0 1 230 74
+      A 18 18 0 0 1 212 92
+      H 146
+      L 98 140
+      H 44
+      A 18 18 0 0 1 26 122
+      A 18 18 0 0 1 44 104
+      Z
+    "/>
+    <!-- Parallel lower office track -->
+    <rect x="86" y="164" width="144" height="36" rx="18"/>
+    <!-- Center verification pill -->
+    <rect x="162" y="110" width="68" height="36" rx="18"/>
+    <!-- Chained hash-ledger origin node -->
+    <circle cx="44" cy="182" r="18"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">DocuSense AI — Concept A: Routed D</title>
+  <g id="symbol" fill="#111111">
+    <!-- Main geometric D body with negative-space forward routing counter -->
+    <path fill-rule="evenodd" d="
+      M 40 32
+      H 128
+      A 96 96 0 0 1 224 128
+      A 96 96 0 0 1 128 224
+      H 40
+      Z
+      M 88 80
+      V 176
+      H 124
+      L 172 128
+      L 124 80
+      Z
+    "/>
+    <!-- Precision 45-degree routing accent notch carved by shifting an ownable corner node -->
+    <path d="M 88 108 H 124 L 144 128 L 124 148 H 88 Z"/>
+  </g>
+</svg>

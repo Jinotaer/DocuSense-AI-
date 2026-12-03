@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">DocuSense AI — Concept C: Parallel Ledger</title>
+  <g id="symbol" fill="#111111">
+    <!-- Left intake block + upper parallel routed arm (45-degree miter) -->
+    <path d="
+      M 28 104
+      H 84
+      L 132 56
+      H 228
+      V 96
+      H 148
+      L 100 144
+      H 28
+      Z
+    "/>
+    <!-- Lower parallel routed track -->
+    <path d="
+      M 84 160
+      H 228
+      V 200
+      H 84
+      Z
+    "/>
+    <!-- Chained verification key block nestled in the upper-left / center-right rhythm -->
+    <rect x="164" y="112" width="64" height="32" rx="16"/>
+    <circle cx="52" cy="180" r="20"/>
+  </g>
+</svg>

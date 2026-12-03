@@ -1,0 +1,35 @@
+<svg fill="#000000" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 256" width="920" height="256" role="img" aria-labelledby="title"><title>DocuSense AI horizontal lockup</title>
+  <title id="title">DocuSense AI — Horizontal Lockup</title>
+  <g id="symbol" transform="translate(20, 28) scale(0.78)" fill="#000000">
+    <path fill-rule="evenodd" d="
+      M 52 32
+      H 124
+      A 96 96 0 0 1 220 128
+      A 96 96 0 0 1 124 224
+      H 52
+      A 16 16 0 0 1 36 208
+      V 48
+      A 16 16 0 0 1 52 32
+      Z
+      M 86 76
+      H 122
+      L 174 128
+      L 122 180
+      H 86
+      V 148
+      H 118
+      L 138 128
+      L 118 108
+      H 86
+      Z
+    "/>
+  </g>
+  <g id="wordmark">
+    <text x="236" y="152" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="88" font-weight="800" letter-spacing="-2.5" fill="#000000">
+      DocuSense <tspan fill="#000000">AI</tspan>
+    </text>
+    <text x="240" y="192" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="4.2" fill="#000000">
+      LYDO · CABANGLASAN, BUKIDNON
+    </text>
+  </g>
+</svg>

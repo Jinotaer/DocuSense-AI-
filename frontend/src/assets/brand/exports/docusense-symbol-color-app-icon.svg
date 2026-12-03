@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>DocuSense AI logo</title><rect width="256" height="256" rx="57.6" fill="#7C69EF"/><g transform="translate(26.37 26.37) scale(0.794)" fill="#ffffff">
+  <title id="title">DocuSense AI — Routed D Symbol (Small-Size 16px Cut)</title>
+  <g id="symbol" fill="#ffffff">
+    <!-- Slightly widened negative-space routing chevron for crisp 16px favicon legibility -->
+    <path fill-rule="evenodd" d="
+      M 52 28
+      H 124
+      A 100 100 0 0 1 224 128
+      A 100 100 0 0 1 124 228
+      H 52
+      A 20 20 0 0 1 32 208
+      V 48
+      A 20 20 0 0 1 52 28
+      Z
+      M 82 72
+      H 124
+      L 180 128
+      L 124 184
+      H 82
+      V 146
+      H 116
+      L 134 128
+      L 116 110
+      H 82
+      Z
+    "/>
+  </g>
+</g></svg>
