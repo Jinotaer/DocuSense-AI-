@@ -233,28 +233,54 @@ const folderParts = [
   }),
 ]
 
-/* Documents in Front of the Monitor (replaces credit card) */
-const DX = 4.95
-const DZ = 1.95
+/* Verified Envelope & 3-Sheet Classified Document Stack in Front of the Monitor */
+const DX = 4.05
+const DZ = 3.15
 const frontDocsParts = [
-  // Bottom stacked document sheet
+  // Verified Envelope (sits neatly behind/above the document stack)
+  box([3.1, 0, 1.48], [2.25, 0.14, 1.48], {
+    id: 'verified-envelope',
+    r: 0.08,
+    role: 'face',
+    decals: {
+      top: [
+        {
+          t: 'line',
+          pts: [
+            [0.08, 0.08],
+            [1.125, 0.78],
+            [2.17, 0.08],
+          ],
+          stroke: 'soft',
+          width: 1.1,
+        },
+        {
+          t: 'circle',
+          cx: 1.125,
+          cy: 0.78,
+          r: 0.26,
+          fill: 'accent',
+          stroke: true,
+        },
+        check(1.0, 0.79, 0.22, 'face'),
+      ],
+    },
+  }),
+  // 3-Sheet Classified Document Stack sitting neatly in front/below the envelope
   box([DX, 0, DZ], [1.95, 0.08, 1.45], {
     id: 'doc-bottom',
     r: 0.07,
     role: 'body',
   }),
-  // Middle offset document sheet
-  box([DX + 0.12, 0.08, DZ + 0.12], [1.95, 0.08, 1.45], {
+  box([DX + 0.1, 0.08, DZ + 0.1], [1.95, 0.08, 1.45], {
     id: 'doc-mid',
     r: 0.07,
     role: 'face',
   }),
-  // Top classified document with text lines & verified badge
-  box([DX + 0.24, 0.16, DZ + 0.24], [1.95, 0.08, 1.45], {
+  box([DX + 0.2, 0.16, DZ + 0.2], [1.95, 0.08, 1.45], {
     id: 'doc-top',
     r: 0.07,
     role: 'face',
-    group: 'front-doc',
     decals: {
       top: [
         { t: 'bar', x: 0.2, y: 0.2, w: 0.85, h: 0.1, fill: 'ink' },
