@@ -42,7 +42,7 @@ export const ROLE_META = {
     label: 'LGU Planning Office',
     badge: 'Receiving Office',
     description: 'Receives verified routed plans, acknowledges receipt, and views aggregated youth statistics.',
-    defaultRoute: '/inbox',
+    defaultRoute: '/planning/dashboard',
     demoUser: {
       id: 'usr-plan-01',
       name: 'LGU Planning Staff',

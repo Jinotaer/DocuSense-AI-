@@ -18,6 +18,7 @@ import { UserManagementPage } from '@/pages/lydo/UserManagementPage'
 import { SkDashboardPage } from '@/pages/sk/SkDashboardPage'
 import { UploadDocumentPage } from '@/pages/sk/UploadDocumentPage'
 import { YdisRegistryPage } from '@/pages/sk/YdisRegistryPage'
+import { PlanningDashboardPage } from '@/pages/planning/PlanningDashboardPage'
 import { PlanningInboxPage } from '@/pages/planning/PlanningInboxPage'
 import { StatusTrackingPage } from '@/pages/shared/StatusTrackingPage'
 import { YdisStatisticsPage } from '@/pages/shared/YdisStatisticsPage'
@@ -107,6 +108,14 @@ export default function App() {
                 }
               />
               <Route path="/tracking" element={<StatusTrackingPage />} />
+              <Route
+                path="/planning/dashboard"
+                element={
+                  <ProtectedRoute allowedRoles={[ROLES.PLANNING_OFFICE]}>
+                    <PlanningDashboardPage />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/inbox"
                 element={

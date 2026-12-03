@@ -54,6 +54,7 @@ function getNavItems(role, pendingCount, inboxCount, pendingApprovalCount) {
   }
 
   return [
+    { to: '/planning/dashboard', label: 'Dashboard', icon: LayoutGrid },
     { to: '/inbox', label: 'Planning Inbox', icon: Inbox, badge: inboxCount },
     { to: '/tracking', label: 'Status Tracking', icon: Clock },
     { to: '/ydis/statistics', label: 'Youth Statistics', icon: BarChart3 },

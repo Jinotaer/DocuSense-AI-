@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { BarChart3, CheckCircle2, Eye, Inbox, AlertTriangle } from 'lucide-react'
+import { BarChart3, CheckCircle2, Eye, Inbox } from 'lucide-react'
 import { useAppData } from '@/context/AppDataContext'
-import { StatCard } from '@/components/common/StatCard'
 import { PageHeader } from '@/components/common/PageHeader'
 import { UrgencyBadge } from '@/components/common/StatusIndicators'
 import { Button } from '@/components/ui/button'
@@ -25,9 +24,6 @@ export function PlanningInboxPage() {
   const [previewDoc, setPreviewDoc] = useState(null)
 
   const inboxDocs = documents.filter((d) => d.routedOffices.includes(OFFICE_NAME))
-  const awaiting = inboxDocs.filter((d) => !d.receivedByOffices.includes(OFFICE_NAME))
-  const acknowledged = inboxDocs.filter((d) => d.receivedByOffices.includes(OFFICE_NAME))
-  const highUrgency = inboxDocs.filter((d) => d.verifiedUrgency === 'High')
 
   return (
     <div className="space-y-6">
@@ -41,33 +37,6 @@ export function PlanningInboxPage() {
           </Button>
         }
       />
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
-          title="Awaiting acknowledgment"
-          tag="Inbox"
-          value={String(awaiting.length).padStart(2, '0')}
-          trend="Routed to LGU Planning"
-          trendTone="neutral"
-          metaItems={[{ icon: Inbox, label: `${inboxDocs.length} routed total` }]}
-        />
-        <StatCard
-          title="Received & acknowledged"
-          tag="Completed"
-          value={String(acknowledged.length).padStart(2, '0')}
-          trend="Logged in audit ledger"
-          trendTone="positive"
-          metaItems={[{ icon: CheckCircle2, label: 'Delivery confirmed' }]}
-        />
-        <StatCard
-          title="High urgency plans"
-          tag="Priority"
-          value={String(highUrgency.length).padStart(2, '0')}
-          trend="Prioritize for review"
-          trendTone={highUrgency.length > 0 ? 'danger' : 'positive'}
-          metaItems={[{ icon: AlertTriangle, label: 'Verified High priority' }]}
-        />
-      </div>
 
       <Card>
         <CardHeader className="flex-row flex-wrap items-center justify-between gap-3 space-y-0">
