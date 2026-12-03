@@ -13,6 +13,7 @@ import { useAuth } from '@/context/AuthContext'
 import { useAppData } from '@/context/AppDataContext'
 import { ROLE_META } from '@/constants/roles'
 import { AuthShell } from '@/layouts/AuthShell'
+import { TurnstileWidget, isTurnstileConfigured } from '@/components/auth/TurnstileWidget'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -26,13 +27,25 @@ export function LoginPage() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loginFeedback, setLoginFeedback] = useState(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   const handleSubmit = (e) => {
     e.preventDefault()
     setLoginFeedback(null)
+    if (isTurnstileConfigured && !turnstileToken) {
+      setLoginFeedback({
+        ok: false,
+        status: 'Turnstile',
+        message: 'Please complete the Cloudflare Turnstile verification first.',
+      })
+      return
+    }
     const result = login(null, username, users)
     if (!result.ok) {
       setLoginFeedback(result)
+      setTurnstileToken('')
+      setTurnstileReset((k) => k + 1)
       return
     }
     const targetRoute = ROLE_META[result.user.role]?.defaultRoute || '/dashboard'
@@ -115,6 +128,17 @@ export function LoginPage() {
             <span>{loginFeedback.message}</span>
           </div>
         )}
+
+        <TurnstileWidget
+          action="login"
+          resetKey={turnstileReset}
+          onVerify={(token) => {
+            setTurnstileToken(token)
+            if (token && loginFeedback?.status === 'Turnstile') {
+              setLoginFeedback(null)
+            }
+          }}
+        />
 
         <Button type="submit" size="rect" className="h-11 w-full font-semibold">
           <span>Sign in</span>

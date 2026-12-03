@@ -19,10 +19,10 @@ async function request(path, options = {}) {
 
 export const authApi = {
   me: () => request('/api/auth/me'),
-  login: (username, password) =>
+  login: (username, password, turnstileToken = '') =>
     request('/api/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ username, password, turnstileToken }),
     }),
   logout: () => request('/api/auth/logout', { method: 'POST' }),
   registerSk: (payload) =>
@@ -30,15 +30,15 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
-  forgotPassword: (identifier) =>
+  forgotPassword: (identifier, turnstileToken = '') =>
     request('/api/auth/forgot-password', {
       method: 'POST',
-      body: JSON.stringify({ identifier }),
+      body: JSON.stringify({ identifier, turnstileToken }),
     }),
-  resetPassword: ({ username, code, newPassword }) =>
+  resetPassword: ({ username, code, newPassword, turnstileToken = '' }) =>
     request('/api/auth/reset-password', {
       method: 'POST',
-      body: JSON.stringify({ username, code, newPassword }),
+      body: JSON.stringify({ username, code, newPassword, turnstileToken }),
     }),
   changePassword: ({ currentPassword, newPassword }) =>
     request('/api/auth/change-password', {

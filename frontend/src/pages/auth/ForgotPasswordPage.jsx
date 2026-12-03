@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { authApi } from '@/api/authApi'
 import { AuthShell } from '@/layouts/AuthShell'
+import { TurnstileWidget, isTurnstileConfigured } from '@/components/auth/TurnstileWidget'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
@@ -18,6 +19,8 @@ export function ForgotPasswordPage() {
   const [submitting, setSubmitting] = useState(false)
   const [submittedMsg, setSubmittedMsg] = useState('')
   const [error, setError] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -26,14 +29,20 @@ export function ForgotPasswordPage() {
       setError('Please enter your username or email address.')
       return
     }
+    if (isTurnstileConfigured && !turnstileToken) {
+      setError('Please complete the Cloudflare Turnstile verification first.')
+      return
+    }
 
     setSubmitting(true)
     try {
-      const res = await authApi.forgotPassword(identifier.trim())
+      const res = await authApi.forgotPassword(identifier.trim(), turnstileToken)
       setSubmittedMsg(res.message)
     } catch (err) {
       if (err.status) {
         setError(err.message)
+        setTurnstileToken('')
+        setTurnstileReset((k) => k + 1)
       } else {
         setSubmittedMsg(
           'Your password reset request has been queued. Contact the LYDO Officer to receive your 15-minute 6-digit reset code.'
@@ -98,6 +107,15 @@ export function ForgotPasswordPage() {
               <span>{error}</span>
             </div>
           )}
+
+          <TurnstileWidget
+            action="forgot-password"
+            resetKey={turnstileReset}
+            onVerify={(token) => {
+              setTurnstileToken(token)
+              if (token) setError('')
+            }}
+          />
 
           <Button
             type="submit"

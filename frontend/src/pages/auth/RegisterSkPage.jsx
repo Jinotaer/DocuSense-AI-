@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useAppData } from '@/context/AppDataContext'
 import { AuthShell } from '@/layouts/AuthShell'
+import { TurnstileWidget, isTurnstileConfigured } from '@/components/auth/TurnstileWidget'
 import { Button } from '@/components/ui/button'
 import { Input, Select } from '@/components/ui/input'
 
@@ -35,6 +36,8 @@ export function RegisterSkPage() {
   })
   const [error, setError] = useState('')
   const [submittedUser, setSubmittedUser] = useState(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   const existingActiveSk = useMemo(
     () =>
@@ -67,6 +70,10 @@ export function RegisterSkPage() {
       setError('Passwords do not match.')
       return
     }
+    if (isTurnstileConfigured && !turnstileToken) {
+      setError('Please complete the Cloudflare Turnstile verification first.')
+      return
+    }
 
     const res = registerSkAccount({
       fullName: form.fullName,
@@ -78,6 +85,8 @@ export function RegisterSkPage() {
 
     if (!res.ok) {
       setError(res.error)
+      setTurnstileToken('')
+      setTurnstileReset((k) => k + 1)
       return
     }
 
@@ -230,6 +239,15 @@ export function RegisterSkPage() {
               <span>{error}</span>
             </div>
           )}
+
+          <TurnstileWidget
+            action="register"
+            resetKey={turnstileReset}
+            onVerify={(token) => {
+              setTurnstileToken(token)
+              if (token) setError('')
+            }}
+          />
 
           <Button
             type="submit"

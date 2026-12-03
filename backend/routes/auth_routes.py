@@ -5,6 +5,7 @@ from sqlalchemy import func
 from extensions import db
 from models.auth import Barangay, PasswordResetToken, User, utcnow
 from utils.rbac import get_current_user, login_required
+from utils.turnstile import verify_turnstile_token
 
 auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
@@ -16,6 +17,9 @@ def _hash_code(code: str) -> str:
 @auth_bp.post("/register")
 def register_sk():
     data = request.get_json(silent=True) or {}
+    ok, ts_err = verify_turnstile_token(data.get("turnstileToken"), request.remote_addr)
+    if not ok:
+        return jsonify({"error": ts_err}), 400
     full_name = (data.get("fullName") or "").strip()
     username = (data.get("username") or "").strip().lower()
     email = (data.get("email") or "").strip().lower()
@@ -68,6 +72,9 @@ def register_sk():
 @auth_bp.post("/login")
 def login():
     data = request.get_json(silent=True) or {}
+    ok, ts_err = verify_turnstile_token(data.get("turnstileToken"), request.remote_addr)
+    if not ok:
+        return jsonify({"error": ts_err}), 400
     identifier = (data.get("username") or "").strip().lower()
     password = data.get("password") or ""
 
@@ -195,6 +202,9 @@ def change_password():
 @auth_bp.post("/forgot-password")
 def forgot_password():
     data = request.get_json(silent=True) or {}
+    ok, ts_err = verify_turnstile_token(data.get("turnstileToken"), request.remote_addr)
+    if not ok:
+        return jsonify({"error": ts_err}), 400
     identifier = (data.get("identifier") or "").strip().lower()
 
     if not identifier:
@@ -227,6 +237,9 @@ def forgot_password():
 @auth_bp.post("/reset-password")
 def reset_password():
     data = request.get_json(silent=True) or {}
+    ok, ts_err = verify_turnstile_token(data.get("turnstileToken"), request.remote_addr)
+    if not ok:
+        return jsonify({"error": ts_err}), 400
     username = (data.get("username") or "").strip().lower()
     code = (data.get("code") or "").strip()
     new_password = data.get("newPassword") or ""

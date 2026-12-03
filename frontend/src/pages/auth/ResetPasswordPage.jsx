@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { authApi } from '@/api/authApi'
 import { AuthShell } from '@/layouts/AuthShell'
+import { TurnstileWidget, isTurnstileConfigured } from '@/components/auth/TurnstileWidget'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
@@ -25,6 +26,8 @@ export function ResetPasswordPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileReset, setTurnstileReset] = useState(0)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -42,6 +45,10 @@ export function ResetPasswordPage() {
       setError('Passwords do not match.')
       return
     }
+    if (isTurnstileConfigured && !turnstileToken) {
+      setError('Please complete the Cloudflare Turnstile verification first.')
+      return
+    }
 
     setSubmitting(true)
     try {
@@ -49,11 +56,14 @@ export function ResetPasswordPage() {
         username: form.username.trim(),
         code: form.code.trim(),
         newPassword: form.newPassword,
+        turnstileToken,
       })
       setDone(true)
     } catch (err) {
       if (err.status) {
         setError(err.message)
+        setTurnstileToken('')
+        setTurnstileReset((k) => k + 1)
       } else {
         setError(
           'Could not reach the Flask server. Ensure backend/app.py is running on port 5000.'
@@ -143,6 +153,15 @@ export function ResetPasswordPage() {
               <span>{error}</span>
             </div>
           )}
+
+          <TurnstileWidget
+            action="reset-password"
+            resetKey={turnstileReset}
+            onVerify={(token) => {
+              setTurnstileToken(token)
+              if (token) setError('')
+            }}
+          />
 
           <Button
             type="submit"

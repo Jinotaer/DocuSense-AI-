@@ -50,3 +50,21 @@ class Config:
     MAX_LOGIN_ATTEMPTS = _env_int("MAX_LOGIN_ATTEMPTS")
     LOCKOUT_MINUTES = _env_int("LOCKOUT_MINUTES")
     RESET_TOKEN_MINUTES = _env_int("RESET_TOKEN_MINUTES")
+
+    # Cloudflare Turnstile bot protection
+    TURNSTILE_ENABLED = os.getenv("TURNSTILE_ENABLED", "false").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+        "on",
+    )
+    TURNSTILE_SECRET_KEY = (
+        _require_env("TURNSTILE_SECRET_KEY")
+        if TURNSTILE_ENABLED
+        else os.getenv("TURNSTILE_SECRET_KEY", "").strip()
+    )
+    TURNSTILE_VERIFY_URL = (
+        _require_env("TURNSTILE_VERIFY_URL")
+        if TURNSTILE_ENABLED
+        else os.getenv("TURNSTILE_VERIFY_URL", "").strip()
+    )
